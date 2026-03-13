@@ -3,9 +3,9 @@ import {
   BookOpen,
   Trophy,
   BarChart3,
-  Settings,
   Shield,
   GraduationCap,
+  Flame,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -23,6 +23,8 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { studentProfile } from "@/data/mockData";
+import { LevelRing } from "@/components/LevelRing";
+import { motion } from "framer-motion";
 
 const studentItems = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
@@ -47,9 +49,12 @@ export function AppSidebar() {
     <Sidebar collapsible="icon">
       <SidebarHeader className="p-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary font-display text-lg font-bold text-primary-foreground">
+          <motion.div
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-primary/70 font-display text-lg font-bold text-primary-foreground shadow-lg shadow-primary/20"
+            whileHover={{ rotate: [0, -5, 5, 0] }}
+          >
             E
-          </div>
+          </motion.div>
           {!collapsed && (
             <div>
               <h2 className="font-display text-lg font-bold text-foreground">EduQuest</h2>
@@ -98,15 +103,25 @@ export function AppSidebar() {
       </SidebarContent>
 
       <SidebarFooter className="p-4">
-        {!collapsed && (
-          <div className="flex items-center gap-3 rounded-xl bg-card p-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-primary-foreground">
-              {studentProfile.avatar}
+        {!collapsed ? (
+          <div className="rounded-2xl bg-gradient-to-br from-accent/10 to-primary/5 border border-accent/15 p-4">
+            <div className="flex items-center gap-3">
+              <LevelRing level={studentProfile.level} xp={studentProfile.xp} xpToNextLevel={studentProfile.xpToNextLevel} size="sm" />
+              <div className="min-w-0">
+                <p className="truncate text-sm font-bold font-display">{studentProfile.name}</p>
+                <p className="text-xs text-muted-foreground">Nível {studentProfile.level}</p>
+              </div>
             </div>
-            <div className="min-w-0">
-              <p className="truncate text-sm font-medium">{studentProfile.name}</p>
-              <p className="text-xs text-muted-foreground">Nível {studentProfile.level}</p>
+            <div className="flex items-center gap-3 mt-3 text-xs">
+              <span className="flex items-center gap-1 font-bold text-xp">⚡ {studentProfile.xp} XP</span>
+              <span className="flex items-center gap-1 font-bold text-destructive">
+                <Flame className="h-3 w-3" /> {studentProfile.streak}
+              </span>
             </div>
+          </div>
+        ) : (
+          <div className="flex justify-center">
+            <LevelRing level={studentProfile.level} xp={studentProfile.xp} xpToNextLevel={studentProfile.xpToNextLevel} size="sm" />
           </div>
         )}
       </SidebarFooter>
