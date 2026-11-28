@@ -1,129 +1,77 @@
-import { useState } from "react";
-import { pendingSubmissions, courses } from "@/data/mockData";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { CheckCircle2, Clock, Eye, MessageSquare, Users, BookOpen, BarChart3 } from "lucide-react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { ArrowRight, BarChart3, BookOpen, Clock, Users } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { PageError, PageLoading } from "@/components/PageState";
+import { StatusBadge } from "@/pages/admin/AdminSubmissionsPage";
+import { useAdminStats, useAdminSubmissions } from "@/lib/api";
+import { cn } from "@/lib/utils";
 
 const AdminPage = () => {
-  const [activeTab, setActiveTab] = useState<'overview' | 'submissions'>('overview');
+  const stats = useAdminStats();
+  const subs = useAdminSubmissions();
 
-  const stats = [
-    { label: 'Alunos Ativos', value: '24', icon: Users, color: 'text-primary' },
-    { label: 'Cursos', value: `${courses.length}`, icon: BookOpen, color: 'text-accent' },
-    { label: 'Submissões Pendentes', value: `${pendingSubmissions.filter(s => s.status === 'pending').length}`, icon: Clock, color: 'text-xp' },
-    { label: 'Taxa de Conclusão', value: '78%', icon: BarChart3, color: 'text-primary' },
+  if (stats.isLoading) return <PageLoading />;
+  if (stats.error) return <PageError error={stats.error} />;
+  const s = stats.data!;
+
+  const cards = [
+    { label: "Alunos", value: s.students, icon: Users, color: "text-primary", to: "/admin/students" },
+    { label: "Cursos", value: s.courses, icon: BookOpen, color: "text-accent", to: "/admin/courses" },
+    { label: "Entregas pendentes", value: s.pending, icon: Clock, color: "text-xp", to: "/admin/submissions" },
+    { label: "Aulas concluídas", value: s.lessonsCompleted, icon: BarChart3, color: "text-primary", to: "/admin/students" },
   ];
 
   return (
     <div className="max-w-6xl mx-auto space-y-8">
       <div>
-        <h1 className="text-3xl font-bold">Painel Administrativo 🛡️</h1>
-        <p className="text-muted-foreground mt-1">Gerencie cursos, alunos e submissões</p>
+        <h1 className="text-3xl font-bold">Painel do Professor 🛡️</h1>
+        <p className="text-muted-foreground mt-1">Gerencie cursos, alunos e correções</p>
       </div>
 
-      {/* Stats */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {stats.map((stat, i) => (
-          <motion.div
-            key={stat.label}
-            initial={{ y: 10, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: i * 0.05 }}
-            className="rounded-2xl border bg-card p-5"
-          >
-            <stat.icon className={cn("h-5 w-5 mb-2", stat.color)} />
-            <p className="font-display text-2xl font-bold">{stat.value}</p>
-            <p className="text-sm text-muted-foreground">{stat.label}</p>
+        {cards.map((c, i) => (
+          <motion.div key={c.label} initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: i * 0.05 }}>
+            <Link to={c.to} className="block rounded-2xl border bg-card p-5 transition hover:border-primary/40">
+              <c.icon className={cn("h-5 w-5 mb-2", c.color)} />
+              <p className="font-display text-2xl font-bold">{c.value}</p>
+              <p className="text-sm text-muted-foreground">{c.label}</p>
+            </Link>
           </motion.div>
         ))}
       </div>
 
-      {/* Tabs */}
-      <div className="flex gap-2 border-b">
-        {(['overview', 'submissions'] as const).map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={cn(
-              "px-4 py-2 text-sm font-medium border-b-2 transition-colors -mb-px",
-              activeTab === tab ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground"
-            )}
-          >
-            {tab === 'overview' ? 'Visão Geral' : 'Submissões'}
-          </button>
-        ))}
+      <div className="grid gap-4 md:grid-cols-2">
+        <Link to="/admin/courses" className="group rounded-2xl border-2 border-primary/30 bg-gradient-to-br from-primary/10 to-transparent p-6">
+          <p className="text-3xl">📚</p>
+          <p className="mt-2 font-display text-lg font-bold">Criar ou editar cursos</p>
+          <p className="text-sm text-muted-foreground">Módulos, aulas, vídeos (YouTube ou upload), PDFs e tarefas</p>
+          <span className="mt-3 inline-flex items-center text-sm font-bold text-primary">Abrir <ArrowRight className="ml-1 h-4 w-4 transition group-hover:translate-x-1" /></span>
+        </Link>
+        <Link to="/admin/submissions" className="group rounded-2xl border-2 border-xp/30 bg-gradient-to-br from-xp/10 to-transparent p-6">
+          <p className="text-3xl">📝</p>
+          <p className="mt-2 font-display text-lg font-bold">Corrigir entregas</p>
+          <p className="text-sm text-muted-foreground">{s.pending} tarefa(s) aguardando sua nota</p>
+          <span className="mt-3 inline-flex items-center text-sm font-bold text-xp">Abrir <ArrowRight className="ml-1 h-4 w-4 transition group-hover:translate-x-1" /></span>
+        </Link>
       </div>
 
-      {activeTab === 'overview' && (
-        <div className="space-y-6">
-          <h2 className="font-display text-xl font-bold">Cursos Ativos</h2>
-          <div className="space-y-3">
-            {courses.map((course) => (
-              <div key={course.id} className="flex items-center gap-4 rounded-xl border bg-card p-4">
-                <span className="text-2xl">{course.icon}</span>
-                <div className="flex-1">
-                  <p className="font-display font-bold">{course.title}</p>
-                  <p className="text-sm text-muted-foreground">{course.modules.length} módulos · {course.modules.reduce((a, m) => a + m.lessons.length, 0)} aulas</p>
-                </div>
-                <Button variant="outline" size="sm" className="rounded-xl">Editar</Button>
-              </div>
-            ))}
-          </div>
+      <div className="space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-xl font-bold">Entregas recentes</h2>
+          <Link to="/admin/submissions"><Button variant="ghost" size="sm">Ver todas</Button></Link>
         </div>
-      )}
-
-      {activeTab === 'submissions' && (
-        <div className="space-y-4">
-          <h2 className="font-display text-xl font-bold">Submissões Recentes</h2>
-          <div className="rounded-xl border overflow-hidden">
-            <table className="w-full">
-              <thead className="bg-muted/50">
-                <tr>
-                  <th className="text-left text-xs font-medium text-muted-foreground p-3">Aluno</th>
-                  <th className="text-left text-xs font-medium text-muted-foreground p-3">Aula</th>
-                  <th className="text-left text-xs font-medium text-muted-foreground p-3">Data</th>
-                  <th className="text-left text-xs font-medium text-muted-foreground p-3">Status</th>
-                  <th className="text-left text-xs font-medium text-muted-foreground p-3">Ações</th>
-                </tr>
-              </thead>
-              <tbody>
-                {pendingSubmissions.map((sub) => (
-                  <tr key={sub.id} className="border-t">
-                    <td className="p-3 text-sm font-medium">{sub.studentName}</td>
-                    <td className="p-3 text-sm text-muted-foreground">{sub.lessonTitle}</td>
-                    <td className="p-3 text-sm text-muted-foreground">{new Date(sub.submittedAt).toLocaleDateString('pt-BR')}</td>
-                    <td className="p-3">
-                      <span className={cn(
-                        "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-bold",
-                        sub.status === 'pending' && "bg-xp/10 text-xp",
-                        sub.status === 'reviewed' && "bg-accent/10 text-accent",
-                        sub.status === 'graded' && "bg-primary/10 text-primary"
-                      )}>
-                        {sub.status === 'pending' && <><Clock className="h-3 w-3" /> Pendente</>}
-                        {sub.status === 'reviewed' && <><Eye className="h-3 w-3" /> Revisado</>}
-                        {sub.status === 'graded' && <><CheckCircle2 className="h-3 w-3" /> Avaliado</>}
-                      </span>
-                    </td>
-                    <td className="p-3">
-                      <div className="flex gap-2">
-                        <Button variant="ghost" size="sm" className="h-8 rounded-lg">
-                          <Eye className="h-3.5 w-3.5 mr-1" /> Ver
-                        </Button>
-                        {sub.status === 'pending' && (
-                          <Button size="sm" className="h-8 rounded-lg">
-                            <MessageSquare className="h-3.5 w-3.5 mr-1" /> Avaliar
-                          </Button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        {(subs.data ?? []).slice(0, 5).map((sub) => (
+          <div key={sub.id} className="flex items-center gap-3 rounded-xl border bg-card p-3 text-sm">
+            <div className="min-w-0 flex-1">
+              <p className="font-medium">{sub.student?.name}</p>
+              <p className="truncate text-xs text-muted-foreground">{sub.lessons?.title}</p>
+            </div>
+            <StatusBadge status={sub.status} />
           </div>
-        </div>
-      )}
+        ))}
+        {subs.data?.length === 0 && <p className="text-sm text-muted-foreground">Nenhuma entrega ainda.</p>}
+      </div>
     </div>
   );
 };

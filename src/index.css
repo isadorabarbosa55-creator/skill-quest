@@ -58,6 +58,54 @@
     --font-display: 'Nunito', sans-serif;
     --font-body: 'Inter', sans-serif;
   }
+
+  .dark {
+    --background: 240 10% 6%;
+    --foreground: 0 0% 96%;
+
+    --card: 240 8% 10%;
+    --card-foreground: 0 0% 96%;
+
+    --popover: 240 8% 10%;
+    --popover-foreground: 0 0% 96%;
+
+    --primary: 142 65% 48%;
+    --primary-foreground: 240 10% 6%;
+
+    --secondary: 240 6% 15%;
+    --secondary-foreground: 0 0% 96%;
+
+    --muted: 240 6% 15%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 263 75% 66%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 58%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 18%;
+    --input: 240 6% 20%;
+    --ring: 142 65% 48%;
+
+    --xp: 38 92% 56%;
+    --xp-foreground: 240 10% 6%;
+    --streak: 38 92% 56%;
+    --achievement: 263 75% 66%;
+    --achievement-foreground: 0 0% 100%;
+    --level: 263 75% 66%;
+    --success: 142 65% 48%;
+    --progress-track: 240 6% 18%;
+
+    --sidebar-background: 240 9% 8%;
+    --sidebar-foreground: 0 0% 92%;
+    --sidebar-primary: 142 65% 48%;
+    --sidebar-primary-foreground: 240 10% 6%;
+    --sidebar-accent: 240 6% 15%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 240 6% 16%;
+    --sidebar-ring: 142 65% 48%;
+  }
 }
 
 @layer base {

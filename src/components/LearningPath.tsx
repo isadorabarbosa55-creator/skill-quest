@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Check, Lock, Play, FileQuestion, GraduationCap, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link } from "react-router-dom";
-import type { Course } from "@/data/mockData";
+import type { Course } from "@/lib/types";
 
 interface LearningPathProps {
   course: Course;

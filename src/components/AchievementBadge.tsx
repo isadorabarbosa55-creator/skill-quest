@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
-import type { Achievement } from "@/data/mockData";
+import type { Achievement } from "@/lib/types";
 
 interface AchievementBadgeProps {
   achievement: Achievement;

@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import type { Achievement } from "@/data/mockData";
+import type { Achievement } from "@/lib/types";
 
 interface AchievementUnlockModalProps {
   achievement: Achievement | null;

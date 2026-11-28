@@ -1,14 +1,21 @@
 import { useState } from "react";
-import { achievements, type Achievement } from "@/data/mockData";
+import { motion } from "framer-motion";
 import { AchievementBadge } from "@/components/AchievementBadge";
 import { AchievementUnlockModal } from "@/components/AchievementUnlockModal";
-import { motion } from "framer-motion";
+import { PageError, PageLoading } from "@/components/PageState";
+import { useAchievements } from "@/lib/api";
+import type { Achievement } from "@/lib/types";
 
 const AchievementsPage = () => {
-  const unlocked = achievements.filter((a) => a.unlocked);
-  const locked = achievements.filter((a) => !a.unlocked);
+  const query = useAchievements();
   const [showModal, setShowModal] = useState(false);
   const [selected, setSelected] = useState<Achievement | null>(null);
+
+  if (query.isLoading) return <PageLoading />;
+  if (query.error) return <PageError error={query.error} />;
+  const achievements = query.data!;
+  const unlocked = achievements.filter((a) => a.unlocked);
+  const locked = achievements.filter((a) => !a.unlocked);
 
   const handleClick = (a: Achievement) => {
     setSelected(a);
@@ -30,43 +37,31 @@ const AchievementsPage = () => {
         <motion.div
           className="h-full rounded-full bg-gradient-to-r from-achievement via-xp to-primary relative"
           initial={{ width: 0 }}
-          animate={{ width: `${(unlocked.length / achievements.length) * 100}%` }}
+          animate={{ width: `${achievements.length ? (unlocked.length / achievements.length) * 100 : 0}%` }}
           transition={{ duration: 1 }}
-        >
-          <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-background/30 to-transparent"
-            animate={{ x: ['-100%', '200%'] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "linear", delay: 1 }}
-          />
-        </motion.div>
+        />
       </div>
 
       <div>
         <h2 className="font-display text-xl font-bold mb-4">✅ Desbloqueadas</h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {unlocked.map((a, i) => (
-            <motion.div
-              key={a.id}
-              initial={{ scale: 0, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: i * 0.08, type: "spring" }}
-            >
-              <AchievementBadge achievement={a} onClick={() => handleClick(a)} />
-            </motion.div>
-          ))}
-        </div>
+        {unlocked.length === 0 ? (
+          <p className="text-sm text-muted-foreground">Conclua sua primeira aula para ganhar a primeira conquista! 🎯</p>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {unlocked.map((a, i) => (
+              <motion.div key={a.id} initial={{ scale: 0, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: i * 0.08, type: "spring" }}>
+                <AchievementBadge achievement={a} onClick={() => handleClick(a)} />
+              </motion.div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div>
         <h2 className="font-display text-xl font-bold mb-4">🔒 Para Desbloquear</h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {locked.map((a, i) => (
-            <motion.div
-              key={a.id}
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: 0.3 + i * 0.08 }}
-            >
+            <motion.div key={a.id} initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 + i * 0.08 }}>
               <AchievementBadge achievement={a} />
             </motion.div>
           ))}
