@@ -1,0 +1,71 @@
+# EduQuest — Status / Checkpoint (memória viva)
+
+> **Leia este arquivo primeiro ao começar uma nova sessão.** Depois leia [`BRIEFING.md`](BRIEFING.md).
+> Atualize a cada parada: o que foi feito, onde parou, o que fazer em seguida.
+
+**Última atualização:** 28/11/2026 · **Versão:** v1 (piloto) + início da automação
+
+---
+
+## Onde paramos
+
+1. ✅ **v1 pronta** para piloto (login por usuário, painel do professor, atividades, entregas, notas, gamificação, tema claro/escuro).
+2. ✅ **`dist/` gerada** — compactar o **conteúdo** da pasta e subir em `ead.huminn.com.br` (não esquecer o `.htaccess`, arquivo oculto).
+3. ✅ **Notificação de entrega ligada (Supabase → n8n)** — falta só o teste real de e-mail (ver "Próximos passos").
+4. ⛔ **Push para o GitHub bloqueado (erro 403)** — commits estão só no computador local.
+5. ⏭️ **Próxima sessão começa com a entrevista de automação** (`BRIEFING.md`, seção 7).
+
+---
+
+## Automação de notificações — como está montado
+
+```
+Aluno envia atividade
+  → Supabase grava em public.submissions
+  → gatilho on_submission_created_notify (função notify_n8n_new_submission, via pg_net)
+  → POST https://institutoanahickmann.app.n8n.cloud/webhook/eduquest-entrega
+       cabeçalho x-eduquest-secret: <código secreto>
+  → n8n workflow "EduQuest — Nova entrega (aviso ao professor)"  (id UCydGA6AtQbuEYLV, ATIVO)
+       Webhook → IF "Código secreto confere?" → Gmail "E-mail ao professor"
+```
+
+- **Configurações** ficam na tabela privada `public.app_settings` (sem acesso pelo app):
+  `n8n_submission_webhook`, `n8n_secret`, `app_url` (= `https://ead.huminn.com.br`).
+  O **código secreto não está no Git**: ele está em `app_settings.n8n_secret` e no nó IF do n8n (precisam ser iguais).
+- **Gmail:** usa a credencial já existente no n8n "Gmail account".
+- **Destinatário atual:** `isadorabarbosa55@gmail.com` (nó "E-mail ao professor") — **confirmar/trocar** com a equipe.
+- Se o n8n estiver fora do ar, **a entrega do aluno não é bloqueada** (o gatilho só registra um aviso).
+- SQL da instalação: [`supabase/migrations/20261128020000_n8n_submission_webhook.sql`](../supabase/migrations/20261128020000_n8n_submission_webhook.sql).
+
+### Teste feito
+- Envio de teste do Supabase com código **errado** → n8n recebeu (execução #20, sucesso) e **parou no IF**, sem enviar e-mail. ✅ Ligação Supabase ↔ n8n confirmada.
+- **Não testado ainda:** envio real do Gmail (não enviamos e-mail sem autorização).
+
+---
+
+## Próximos passos (em ordem)
+
+1. **Resolver o push do GitHub (403)**
+   - O Git deste PC usa uma credencial antiga da conta `movimenttech`.
+   - Windows → Gerenciador de Credenciais → Credenciais do Windows → remover `git:https://github.com` → rodar `git push origin main` e logar como `movimenttech` (já é colaboradora com permissão de escrita? conferir em Settings → Collaborators).
+   - Depois do push, o **Lovable** sincroniza sozinho pelo GitHub.
+2. **Testar o e-mail real**: entrar com uma conta de aluno de teste, enviar uma atividade e conferir o e-mail em `isadorabarbosa55@gmail.com` (ou o destinatário escolhido).
+3. **Publicar a `dist/`** em `ead.huminn.com.br` com SSL ativo.
+4. **Supabase → Authentication → URL Configuration**: trocar **Site URL** para `https://ead.huminn.com.br`.
+5. **Limpar dados de teste** (vídeo "Me at the zoo" na atividade "Interface e Navegação", entregas de teste da professora).
+6. **Entrevista de automação** (BRIEFING §7) → planejar v2: feedback automático ao aluno, resumo diário, referências por atividade, pré-correção com IA.
+
+---
+
+## Referências rápidas
+
+| Item | Valor |
+|---|---|
+| Repositório | `isadorabarbosa55-creator/skill-quest` (branch `main`) |
+| Supabase | projeto `bfxlbxnfkyiixhtmwady` (plano gratuito) |
+| Domínio | `ead.huminn.com.br` |
+| n8n | `institutoanahickmann.app.n8n.cloud` · workflow `UCydGA6AtQbuEYLV` |
+| Edge Function | `create-user` (criar conta / redefinir senha; só admins) |
+| Login técnico dos alunos | `<usuario>@alunos.ead.huminn.com.br` (nunca recebe e-mail) |
+| Rodar local | `npm install` → `npm run dev` (porta 8080/8081) |
+| Gerar build | `npm run build` → pasta `dist/` |

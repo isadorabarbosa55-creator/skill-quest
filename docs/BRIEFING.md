@@ -1,7 +1,7 @@
 # EduQuest — Briefing do Projeto
 
 > Plataforma de **atividades extras** do Instituto, integrada ao sistema onde as aulas já acontecem.
-> Documento vivo: atualize a cada versão.
+> Documento vivo: atualize a cada versão. **Estado atual e próximos passos: [`STATUS.md`](STATUS.md).**
 > Última atualização: 28/11/2026 · Versão atual: **v1 (protótipo piloto)**
 
 ---
@@ -99,7 +99,7 @@ Migrações SQL: [`supabase/migrations/`](../supabase/migrations) · Função de
 ## 5. Próximas fases
 
 ### v2 — Automação com n8n (próxima)
-- [ ] **Notificação ao professor** a cada entrega: gatilho no Supabase (`pg_net`) → Webhook n8n (com código secreto) → **Gmail**
+- [x] **Notificação ao professor** a cada entrega: gatilho no Supabase (`pg_net`) → Webhook n8n (com código secreto) → **Gmail** — ligado; falta teste real do e-mail (ver [`STATUS.md`](STATUS.md))
 - [ ] **Feedback padrão automático** ao aluno assim que ele envia (mensagem configurável por atividade)
 - [ ] Aviso ao aluno quando a nota sair (se tiver e-mail)
 - [ ] Resumo diário de entregas pendentes
