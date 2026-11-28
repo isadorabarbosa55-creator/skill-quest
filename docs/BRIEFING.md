@@ -101,7 +101,7 @@ Migrações SQL: [`supabase/migrations/`](../supabase/migrations) · Função de
 ### v2 — Automação com n8n (próxima)
 - [x] **Notificação ao professor** a cada entrega: gatilho no Supabase (`pg_net`) → Webhook n8n (com código secreto) → **Gmail** — ligado; falta teste real do e-mail (ver [`STATUS.md`](STATUS.md))
 - [x] **Confirmação automática ao aluno** assim que ele envia (e-mail escrito pelo ChatGPT; só para quem tem e-mail de contato)
-- [ ] Tela para o professor editar o e-mail de contato do aluno depois de criado
+- [x] Tela para o professor editar nome e e-mail de contato do aluno (Alunos → Editar)
 - [ ] Aviso ao aluno quando a nota sair (se tiver e-mail)
 - [ ] Resumo diário de entregas pendentes
 - [ ] **Lista de referências** por atividade (vários vídeos, links e arquivos de apoio)

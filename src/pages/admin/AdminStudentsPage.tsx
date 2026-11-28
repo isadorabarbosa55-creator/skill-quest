@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { KeyRound, Search, UserPlus } from "lucide-react";
+import { KeyRound, Mail, Pencil, Search, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CreateUserDialog } from "@/components/admin/CreateUserDialog";
+import { EditStudentDialog, type EditableStudent } from "@/components/admin/EditStudentDialog";
 import { SetPasswordDialog } from "@/components/admin/SetPasswordDialog";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -17,12 +18,14 @@ const AdminStudentsPage = () => {
   const [query, setQuery] = useState("");
   const [creating, setCreating] = useState(false);
   const [resetting, setResetting] = useState<{ id: string; name: string } | null>(null);
+  const [editing, setEditing] = useState<EditableStudent | null>(null);
 
   if (students.isLoading) return <PageLoading />;
   if (students.error) return <PageError error={students.error} />;
   const q = query.trim().toLowerCase();
   const list = (students.data ?? []).filter(
-    (s) => s.name.toLowerCase().includes(q) || (s.username ?? "").includes(q),
+    (s) =>
+      s.name.toLowerCase().includes(q) || (s.username ?? "").includes(q) || (s.contact_email ?? "").includes(q),
   );
 
   return (
@@ -40,17 +43,18 @@ const AdminStudentsPage = () => {
       </div>
       <CreateUserDialog open={creating} onOpenChange={setCreating} />
       <SetPasswordDialog student={resetting} onClose={() => setResetting(null)} />
+      <EditStudentDialog student={editing} onClose={() => setEditing(null)} />
 
       <div className="relative max-w-sm">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por nome ou usuário" className="pl-9" />
+        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por nome, usuário ou e-mail" className="pl-9" />
       </div>
 
       {list.length === 0 ? (
         <EmptyState icon="👥" title="Nenhum usuário encontrado" />
       ) : (
         <div className="overflow-x-auto rounded-xl border">
-          <table className="w-full min-w-[820px]">
+          <table className="w-full min-w-[920px]">
             <thead className="bg-muted/50">
               <tr className="text-left text-xs font-medium text-muted-foreground">
                 <th className="p-3">Nome</th>
@@ -70,6 +74,10 @@ const AdminStudentsPage = () => {
                     <p className="text-xs text-muted-foreground">
                       {s.username ? <span className="font-mono text-primary">@{s.username}</span> : "login por e-mail"}
                       {" · "}desde {new Date(s.created_at).toLocaleDateString("pt-BR")}
+                    </p>
+                    <p className="flex items-center gap-1 text-xs text-muted-foreground">
+                      <Mail className="h-3 w-3" />
+                      {s.contact_email ?? <span className="italic">sem e-mail (não recebe confirmação)</span>}
                     </p>
                   </td>
                   <td className="p-3">Nível {s.level} · <span className="font-bold text-xp">{s.xp} XP</span></td>
@@ -94,7 +102,15 @@ const AdminStudentsPage = () => {
                       </SelectContent>
                     </Select>
                   </td>
-                  <td className="p-3 text-right">
+                  <td className="p-3 text-right whitespace-nowrap space-x-2">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="h-8 rounded-lg"
+                      onClick={() => setEditing({ id: s.id, name: s.name, username: s.username, contact_email: s.contact_email })}
+                    >
+                      <Pencil className="mr-1 h-3.5 w-3.5" /> Editar
+                    </Button>
                     <Button
                       variant="outline"
                       size="sm"

@@ -3,7 +3,7 @@
 > **Leia este arquivo primeiro ao começar uma nova sessão.** Depois leia [`BRIEFING.md`](BRIEFING.md) e [`CHANGELOG.md`](CHANGELOG.md).
 > Regras para agentes: [`AGENTS.md`](../AGENTS.md). Atualize este arquivo **a cada commit**: o que foi feito, onde parou, o que fazer em seguida.
 
-**Última atualização:** 28/11/2026 · **Versão:** v1 (piloto) + início da automação
+**Última atualização:** 28/11/2026 · **Versão:** v1 (piloto) + notificações (professor e aluno) + edição de alunos
 
 ---
 
@@ -32,7 +32,7 @@ Aluno envia atividade
 ```
 
 - **Confirmação ao aluno:** só para quem tem e-mail de contato (`profiles.contact_email`, opcional, informado na criação da conta). O ChatGPT (`gpt-5-mini`, credencial do fluxo "Radar IA") escreve a mensagem.
-- Hoje **não existe tela para editar o e-mail de contato depois de criar a conta** — próximo ajuste útil.
+- O professor cadastra ou altera o e-mail de contato em **Alunos → Editar**.
 
 - **Configurações** ficam na tabela privada `public.app_settings` (sem acesso pelo app):
   `n8n_submission_webhook`, `n8n_secret`, `app_url` (= `https://ead.huminn.com.br`).

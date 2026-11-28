@@ -423,6 +423,28 @@ export function useCreateUser() {
   });
 }
 
+/** Professor edita nome e e-mail de contato do aluno (o e-mail recebe a confirmação de envio das tarefas). */
+export function useUpdateStudent() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, name, contactEmail }: { id: string; name: string; contactEmail: string }) => {
+      const email = contactEmail.trim().toLowerCase();
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error("E-mail inválido");
+      if (!name.trim()) throw new Error("Informe o nome");
+      check(
+        await supabase
+          .from("profiles")
+          .update({ name: name.trim(), contact_email: email || null })
+          .eq("id", id),
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-students"] });
+      queryClient.invalidateQueries({ queryKey: ["profile"] });
+    },
+  });
+}
+
 export function useSetRole() {
   const queryClient = useQueryClient();
   return useMutation({

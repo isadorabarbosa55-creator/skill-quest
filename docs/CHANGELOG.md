@@ -16,6 +16,13 @@ Formato de cada entrada:
 
 ## Histórico
 
+### 2026-11-28 — Professor edita nome e e-mail de contato do aluno
+- Na tela **Alunos**, novo botão **Editar** em cada linha: altera o nome e o e-mail de contato (opcional) de uma conta já criada. O usuário de login não muda.
+- A lista mostra o e-mail de cada aluno (ou "sem e-mail — não recebe confirmação") e a busca também procura por e-mail.
+- Arquivos: `src/components/admin/EditStudentDialog.tsx`, `src/pages/admin/AdminStudentsPage.tsx`, `useUpdateStudent` em `src/lib/api.ts`.
+- Ação fora do código: nenhuma (o banco já permitia ao professor editar perfis). `dist/` gerada de novo.
+- Teste: e-mail de contato da conta da professora salvo pelo painel e exibido na lista.
+
 ### 2026-11-28 — Confirmação ao aluno escrita pelo ChatGPT
 - Quando o aluno envia uma tarefa, além do aviso ao professor, o n8n agora manda ao **aluno** um e-mail confirmando o envio. O texto é escrito pelo ChatGPT (`gpt-5-mini`, mesma credencial do fluxo "Radar IA"), em tom acolhedor, chamando o aluno pelo primeiro nome.
 - Só recebe quem tem **e-mail de contato** cadastrado (campo opcional na criação da conta). Sem e-mail, o fluxo só avisa o professor.
