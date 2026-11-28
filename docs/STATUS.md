@@ -26,9 +26,13 @@ Aluno envia atividade
   → gatilho on_submission_created_notify (função notify_n8n_new_submission, via pg_net)
   → POST https://institutoanahickmann.app.n8n.cloud/webhook/eduquest-entrega
        cabeçalho x-eduquest-secret: <código secreto>
-  → n8n workflow "EduQuest — Nova entrega (aviso ao professor)"  (id UCydGA6AtQbuEYLV, ATIVO)
-       Webhook → IF "Código secreto confere?" → Gmail "E-mail ao professor"
+  → n8n workflow "EduQuest — Nova entrega (professor + confirmação ao aluno)"  (id UCydGA6AtQbuEYLV, ATIVO)
+       Webhook → IF "Código secreto confere?" ─┬→ Gmail "E-mail ao professor"
+                                               └→ IF "Aluno tem e-mail?" → OpenAI "ChatGPT — mensagem ao aluno" → Gmail "E-mail ao aluno"
 ```
+
+- **Confirmação ao aluno:** só para quem tem e-mail de contato (`profiles.contact_email`, opcional, informado na criação da conta). O ChatGPT (`gpt-5-mini`, credencial do fluxo "Radar IA") escreve a mensagem.
+- Hoje **não existe tela para editar o e-mail de contato depois de criar a conta** — próximo ajuste útil.
 
 - **Configurações** ficam na tabela privada `public.app_settings` (sem acesso pelo app):
   `n8n_submission_webhook`, `n8n_secret`, `app_url` (= `https://ead.huminn.com.br`).
@@ -41,7 +45,8 @@ Aluno envia atividade
 ### Teste feito
 - Envio de teste do Supabase com código **errado** → n8n recebeu (execução #20, sucesso) e **parou no IF**, sem enviar e-mail. ✅ Ligação Supabase ↔ n8n confirmada.
 - Envio de teste com código **correto** (dados fictícios, sem criar entrega) → execução #21: Gmail **enviou** o e-mail para `isadorabarbosa55@gmail.com`. ✅ Fluxo completo funcionando.
-- **Ainda não testado:** disparo a partir de uma entrega real de aluno (o gatilho do banco).
+- Confirmação ao aluno com ChatGPT → execução #23: texto gerado e os dois e-mails enviados (dados fictícios). ✅
+- **Ainda não testado:** disparo a partir de uma entrega real de aluno (o gatilho do banco) e o caminho "aluno sem e-mail" (deve avisar só o professor).
 
 ---
 

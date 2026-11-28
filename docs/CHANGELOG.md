@@ -16,6 +16,14 @@ Formato de cada entrada:
 
 ## Histórico
 
+### 2026-11-28 — Confirmação ao aluno escrita pelo ChatGPT
+- Quando o aluno envia uma tarefa, além do aviso ao professor, o n8n agora manda ao **aluno** um e-mail confirmando o envio. O texto é escrito pelo ChatGPT (`gpt-5-mini`, mesma credencial do fluxo "Radar IA"), em tom acolhedor, chamando o aluno pelo primeiro nome.
+- Só recebe quem tem **e-mail de contato** cadastrado (campo opcional na criação da conta). Sem e-mail, o fluxo só avisa o professor.
+- O aviso do Supabase passou a incluir `email_aluno` e `link_aluno` (`/history`).
+- Workflow n8n renomeado para "EduQuest — Nova entrega (professor + confirmação ao aluno)": Webhook → IF código secreto → [E-mail ao professor] + [Aluno tem e-mail? → ChatGPT — mensagem ao aluno → E-mail ao aluno].
+- Arquivo: `supabase/migrations/20261128030000_notify_student_email.sql`.
+- Ação fora do código: SQL **aplicado**; workflow **publicado** no n8n. Teste (execução #23, dados fictícios) enviou os dois e-mails para `isadorabarbosa55@gmail.com`.
+
 ### 2026-11-28 — Organização do repositório para qualquer agente
 - Criado `AGENTS.md` (porta de entrada para qualquer IA), `CLAUDE.md` e `.github/copilot-instructions.md` apontando para ele.
 - README reescrito com guia "leia primeiro"; o pedido original do Lovable foi preservado em `docs/ORIGINAL_SPEC.md`.
