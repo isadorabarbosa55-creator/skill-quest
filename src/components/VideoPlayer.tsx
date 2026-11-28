@@ -20,7 +20,7 @@ export function VideoPlayer({ url, title }: { url: string | null | undefined; ti
       ) : (
         <div className="flex h-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-muted to-muted/60 text-muted-foreground">
           <PlayCircle className="h-12 w-12" />
-          <p className="text-sm">Esta aula ainda não tem vídeo</p>
+          <p className="text-sm">Esta atividade ainda não tem vídeo</p>
         </div>
       )}
     </div>

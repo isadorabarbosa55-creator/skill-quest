@@ -23,7 +23,7 @@ const AdminCoursesPage = () => {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold">Gerenciar Cursos 📚</h1>
-          <p className="text-muted-foreground mt-1">Crie cursos, organize módulos e publique aulas com vídeo</p>
+          <p className="text-muted-foreground mt-1">Crie cursos, organize módulos e publique atividades com vídeo</p>
         </div>
         <Button onClick={() => setCreating(true)} className="rounded-xl font-bold">
           <Plus className="mr-2 h-4 w-4" /> Novo curso
@@ -42,7 +42,7 @@ const AdminCoursesPage = () => {
                 <div className="min-w-0 flex-1">
                   <Link to={`/admin/courses/${c.id}`} className="font-display font-bold hover:text-primary">{c.title}</Link>
                   <p className="text-sm text-muted-foreground">
-                    {c.skill_domains?.name ?? "Sem área"} · {c.modules.length} {c.modules.length === 1 ? "módulo" : "módulos"} · {lessons} {lessons === 1 ? "aula" : "aulas"}
+                    {c.skill_domains?.name ?? "Sem área"} · {c.modules.length} {c.modules.length === 1 ? "módulo" : "módulos"} · {lessons} {lessons === 1 ? "atividade" : "atividades"}
                   </p>
                 </div>
                 <span
@@ -60,7 +60,7 @@ const AdminCoursesPage = () => {
                   </Button>
                   <ConfirmDelete
                     title={`Excluir "${c.title}"?`}
-                    description="Todos os módulos, aulas, entregas e progresso dos alunos neste curso serão apagados. Isso não pode ser desfeito."
+                    description="Todos os módulos, atividades, entregas e progresso dos alunos neste curso serão apagados. Isso não pode ser desfeito."
                     onConfirm={() =>
                       remove.mutate(c.id, {
                         onSuccess: () => toast.success("Curso excluído"),

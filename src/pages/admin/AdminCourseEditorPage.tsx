@@ -73,10 +73,10 @@ const AdminCourseEditorPage = () => {
 
       {/* Módulos */}
       <div className="space-y-4">
-        <h2 className="font-display text-xl font-bold">Módulos e aulas</h2>
+        <h2 className="font-display text-xl font-bold">Módulos e atividades</h2>
 
         {course.modules.length === 0 && (
-          <EmptyState icon="🧩" title="Este curso ainda não tem módulos">Crie o primeiro módulo abaixo e depois adicione as aulas.</EmptyState>
+          <EmptyState icon="🧩" title="Este curso ainda não tem módulos">Crie o primeiro módulo abaixo e depois adicione as atividades.</EmptyState>
         )}
 
         {course.modules.map((m, mi) => (
@@ -98,7 +98,7 @@ const AdminCourseEditorPage = () => {
                 <Button size="icon" variant="ghost" onClick={() => setRenaming({ id: m.id, title: m.title })} aria-label="Renomear módulo"><Pencil className="h-4 w-4" /></Button>
                 <ConfirmDelete
                   title={`Excluir o módulo "${m.title}"?`}
-                  description={`As ${m.lessons.length} aulas deste módulo e as entregas dos alunos serão apagadas.`}
+                  description={`As ${m.lessons.length} atividades deste módulo e as entregas dos alunos serão apagadas.`}
                   onConfirm={() => deleteModule.mutate(m.id, { onSuccess: () => toast.success("Módulo excluído"), onError })}
                   trigger={<Button size="icon" variant="ghost" className="text-destructive hover:text-destructive" aria-label="Excluir módulo"><Trash2 className="h-4 w-4" /></Button>}
                 />
@@ -124,21 +124,21 @@ const AdminCourseEditorPage = () => {
                     </p>
                   </div>
                   <div className="flex gap-1">
-                    <Button size="icon" variant="ghost" disabled={li === 0} onClick={() => swapLessons.mutate([l, m.lessons[li - 1]], { onError })} aria-label="Mover aula para cima"><ArrowUp className="h-4 w-4" /></Button>
-                    <Button size="icon" variant="ghost" disabled={li === m.lessons.length - 1} onClick={() => swapLessons.mutate([l, m.lessons[li + 1]], { onError })} aria-label="Mover aula para baixo"><ArrowDown className="h-4 w-4" /></Button>
+                    <Button size="icon" variant="ghost" disabled={li === 0} onClick={() => swapLessons.mutate([l, m.lessons[li - 1]], { onError })} aria-label="Mover atividade para cima"><ArrowUp className="h-4 w-4" /></Button>
+                    <Button size="icon" variant="ghost" disabled={li === m.lessons.length - 1} onClick={() => swapLessons.mutate([l, m.lessons[li + 1]], { onError })} aria-label="Mover atividade para baixo"><ArrowDown className="h-4 w-4" /></Button>
                     <Button size="sm" variant="outline" className="rounded-lg" onClick={() => setLessonDialog({ moduleId: m.id, lesson: l, next: 0 })}><Pencil className="mr-1 h-3.5 w-3.5" /> Editar</Button>
                     <ConfirmDelete
-                      title={`Excluir a aula "${l.title}"?`}
-                      description="As entregas e o progresso dos alunos nesta aula serão apagados."
-                      onConfirm={() => deleteLesson.mutate(l.id, { onSuccess: () => toast.success("Aula excluída"), onError })}
-                      trigger={<Button size="icon" variant="ghost" className="text-destructive hover:text-destructive" aria-label="Excluir aula"><Trash2 className="h-4 w-4" /></Button>}
+                      title={`Excluir a atividade "${l.title}"?`}
+                      description="As entregas e o progresso dos alunos nesta atividade serão apagados."
+                      onConfirm={() => deleteLesson.mutate(l.id, { onSuccess: () => toast.success("Atividade excluída"), onError })}
+                      trigger={<Button size="icon" variant="ghost" className="text-destructive hover:text-destructive" aria-label="Excluir atividade"><Trash2 className="h-4 w-4" /></Button>}
                     />
                   </div>
                 </div>
               ))}
               <div className="p-3">
                 <Button variant="ghost" size="sm" className="w-full rounded-xl border-2 border-dashed" onClick={() => setLessonDialog({ moduleId: m.id, lesson: null, next: nextPos(m.lessons) })}>
-                  <Plus className="mr-2 h-4 w-4" /> Adicionar aula
+                  <Plus className="mr-2 h-4 w-4" /> Adicionar atividade
                 </Button>
               </div>
             </div>

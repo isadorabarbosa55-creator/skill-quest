@@ -43,7 +43,7 @@ const Dashboard = () => {
       <motion.div initial={{ y: -10, opacity: 0 }} animate={{ y: 0, opacity: 1 }}>
         <h1 className="text-3xl font-bold">Olá, {firstName}! 👋</h1>
         <p className="text-muted-foreground mt-1">
-          {profile.streak > 0 ? `Você está há ${profile.streak} dia(s) estudando sem parar. Não quebre a sequência! 🔥` : "Conclua uma aula hoje para começar sua sequência 🔥"}
+          {profile.streak > 0 ? `Você está há ${profile.streak} dia(s) estudando sem parar. Não quebre a sequência! 🔥` : "Conclua uma atividade hoje para começar sua sequência 🔥"}
         </p>
       </motion.div>
 
@@ -70,7 +70,7 @@ const Dashboard = () => {
             >
               <Link to={`/lesson/${nextLesson.id}`} className="flex flex-wrap items-center justify-between gap-4 relative">
                 <div>
-                  <p className="text-xs font-bold text-primary uppercase tracking-wider">▶ Próxima Aula</p>
+                  <p className="text-xs font-bold text-primary uppercase tracking-wider">▶ Próxima Atividade</p>
                   <p className="font-display text-xl font-bold mt-1">{nextLesson.title}</p>
                   <p className="text-sm text-muted-foreground">{nextLesson.description}</p>
                   <div className="flex items-center gap-2 mt-2">
@@ -109,7 +109,7 @@ const Dashboard = () => {
                   <Link to="/achievements"><Button variant="ghost" size="sm">Ver todas</Button></Link>
                 </div>
                 {recentAchievements.length === 0 ? (
-                  <p className="text-sm text-muted-foreground">Conclua sua primeira aula para desbloquear a primeira! 🎯</p>
+                  <p className="text-sm text-muted-foreground">Conclua sua primeira atividade para desbloquear a primeira! 🎯</p>
                 ) : (
                   <div className="grid grid-cols-2 gap-3">
                     {recentAchievements.map((a) => (

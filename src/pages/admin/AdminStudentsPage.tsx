@@ -56,7 +56,7 @@ const AdminStudentsPage = () => {
                 <th className="p-3">Nome</th>
                 <th className="p-3">Nível / XP</th>
                 <th className="p-3">Sequência</th>
-                <th className="p-3">Aulas concluídas</th>
+                <th className="p-3">Atividades concluídas</th>
                 <th className="p-3">Entregas</th>
                 <th className="p-3">Papel</th>
                 <th className="p-3"></th>

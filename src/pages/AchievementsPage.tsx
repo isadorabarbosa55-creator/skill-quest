@@ -45,7 +45,7 @@ const AchievementsPage = () => {
       <div>
         <h2 className="font-display text-xl font-bold mb-4">✅ Desbloqueadas</h2>
         {unlocked.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Conclua sua primeira aula para ganhar a primeira conquista! 🎯</p>
+          <p className="text-sm text-muted-foreground">Conclua sua primeira atividade para ganhar a primeira conquista! 🎯</p>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {unlocked.map((a, i) => (

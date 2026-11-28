@@ -62,7 +62,7 @@ const LoginPage = () => {
         </div>
         <div className="relative space-y-6">
           <h1 className="font-display text-5xl font-black leading-tight">
-            Aprenda no seu ritmo.<br />Suba de nível a cada aula.
+            Aprenda no seu ritmo.<br />Suba de nível a cada atividade.
           </h1>
           <div className="flex flex-wrap gap-3 text-sm font-bold">
             {["⚡ Ganhe XP", "🔥 Mantenha a sequência", "🏆 Desbloqueie conquistas"].map((t) => (

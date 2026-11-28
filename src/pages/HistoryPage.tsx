@@ -33,7 +33,7 @@ const HistoryPage = () => {
             <div key={s.id} className="rounded-2xl border bg-card p-5 space-y-3">
               <div className="flex flex-wrap items-center gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="font-display font-bold">{s.lessons?.title ?? "Aula removida"}</p>
+                  <p className="font-display font-bold">{s.lessons?.title ?? "Atividade removida"}</p>
                   <p className="text-xs text-muted-foreground">
                     {s.lessons?.modules?.courses?.title} · enviado em {new Date(s.submitted_at).toLocaleDateString("pt-BR")}
                   </p>

@@ -14,6 +14,9 @@ import { StatusBadge } from "@/pages/admin/AdminSubmissionsPage";
 import { useAchievements, useCatalog, useCompleteLesson, useMySubmissions, useSubmitTask } from "@/lib/api";
 import type { Achievement } from "@/lib/types";
 
+// Mensagens do banco ainda falam em "aula"; na plataforma o termo é "atividade"
+const toActivityWording = (msg: string) => msg.replace(/aula/g, "atividade").replace(/Aula/g, "Atividade");
+
 const SUBMISSION_ACCEPT =
   ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg,text/plain";
 
@@ -47,7 +50,7 @@ const LessonPage = () => {
   if (!info)
     return (
       <div className="text-center py-20">
-        <p className="text-muted-foreground">Aula não encontrada</p>
+        <p className="text-muted-foreground">Atividade não encontrada</p>
         <Link to="/courses"><Button variant="ghost" className="mt-4">Voltar</Button></Link>
       </div>
     );
@@ -62,8 +65,8 @@ const LessonPage = () => {
     return (
       <div className="max-w-md mx-auto text-center py-20 space-y-4">
         <Lock className="h-12 w-12 mx-auto text-muted-foreground" />
-        <h1 className="text-2xl font-bold">Aula bloqueada</h1>
-        <p className="text-muted-foreground">Conclua a aula anterior para liberar "{lesson.title}".</p>
+        <h1 className="text-2xl font-bold">Atividade bloqueada</h1>
+        <p className="text-muted-foreground">Conclua a atividade anterior para liberar "{lesson.title}".</p>
         <Link to={`/courses/${course.id}`}><Button className="rounded-xl">Voltar ao curso</Button></Link>
       </div>
     );
@@ -85,7 +88,7 @@ const LessonPage = () => {
     try {
       celebrate(await complete.mutateAsync(lesson.id));
     } catch (e) {
-      toast.error((e as Error).message);
+      toast.error(toActivityWording((e as Error).message));
     }
   };
 
@@ -98,7 +101,7 @@ const LessonPage = () => {
       toast.success("Tarefa enviada! O professor vai avaliar.");
       if (!lesson.completed) await finish();
     } catch (e) {
-      toast.error((e as Error).message);
+      toast.error(toActivityWording((e as Error).message));
     }
   };
 
@@ -118,7 +121,7 @@ const LessonPage = () => {
           "rounded-full px-3 py-1 text-xs font-bold",
           lesson.type === "exam" ? "bg-accent/10 text-accent" : lesson.type === "quiz" ? "bg-xp/10 text-xp" : "bg-primary/10 text-primary",
         )}>
-          {lesson.type === "exam" ? "📝 Prova" : lesson.type === "quiz" ? "❓ Quiz" : "📖 Aula"}
+          {lesson.type === "exam" ? "📝 Prova" : lesson.type === "quiz" ? "❓ Quiz" : "📖 Atividade"}
         </span>
         {lesson.duration && <span className="text-sm text-muted-foreground">{lesson.duration}</span>}
         <span className="rounded-full bg-gradient-to-r from-xp/20 to-xp/10 px-3 py-1 text-xs font-bold text-xp">⚡ +{lesson.xpReward} XP</span>
@@ -129,7 +132,7 @@ const LessonPage = () => {
       {lesson.description && <p className="text-muted-foreground">{lesson.description}</p>}
 
       <div className="flex items-center gap-3">
-        <span className="text-xs font-medium text-muted-foreground">Progresso da aula</span>
+        <span className="text-xs font-medium text-muted-foreground">Progresso da atividade</span>
         <div className="flex-1 h-2.5 rounded-full bg-progress-track overflow-hidden">
           <motion.div className="h-full rounded-full bg-gradient-to-r from-primary to-success" animate={{ width: `${progress}%` }} transition={{ duration: 0.5 }} />
         </div>
@@ -223,21 +226,21 @@ const LessonPage = () => {
             {lesson.completed ? (
               <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-center space-y-3">
                 <CheckCircle2 className="h-14 w-14 text-primary mx-auto" />
-                <p className="font-display text-xl font-bold text-primary">Aula concluída! 🎉</p>
+                <p className="font-display text-xl font-bold text-primary">Atividade concluída! 🎉</p>
                 {next ? (
                   <Link to={`/lesson/${next.id}`}>
-                    <Button className="w-full rounded-xl font-display font-bold">Próxima aula <ArrowRight className="ml-2 h-4 w-4" /></Button>
+                    <Button className="w-full rounded-xl font-display font-bold">Próxima atividade <ArrowRight className="ml-2 h-4 w-4" /></Button>
                   </Link>
                 ) : (
                   <p className="flex items-center justify-center gap-2 text-sm font-bold text-accent"><Trophy className="h-4 w-4" /> Você terminou o curso!</p>
                 )}
               </motion.div>
             ) : row.requires_submission ? (
-              <p className="text-sm text-muted-foreground text-center">Envie a tarefa acima para concluir a aula e ganhar <b className="text-xp">+{lesson.xpReward} XP</b>.</p>
+              <p className="text-sm text-muted-foreground text-center">Envie a tarefa acima para concluir a atividade e ganhar <b className="text-xp">+{lesson.xpReward} XP</b>.</p>
             ) : (
               <Button size="lg" className="w-full rounded-xl font-display font-bold text-base" onClick={finish} disabled={busy}>
                 {complete.isPending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <CheckCircle2 className="mr-2 h-5 w-5" />}
-                Concluir aula (+{lesson.xpReward} XP)
+                Concluir atividade (+{lesson.xpReward} XP)
               </Button>
             )}
           </div>

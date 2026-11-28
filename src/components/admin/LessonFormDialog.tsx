@@ -95,7 +95,7 @@ export function LessonFormDialog({ open, onOpenChange, moduleId, lesson, nextPos
         requires_submission: requiresSubmission,
         ...(lesson ? {} : { position: nextPosition }),
       });
-      toast.success(lesson ? "Aula atualizada" : "Aula criada");
+      toast.success(lesson ? "Atividade atualizada" : "Atividade criada");
       onOpenChange(false);
     } catch (err) {
       toast.error((err as Error).message);
@@ -110,7 +110,7 @@ export function LessonFormDialog({ open, onOpenChange, moduleId, lesson, nextPos
     <Dialog open={open} onOpenChange={(o) => !busy && onOpenChange(o)}>
       <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{lesson ? "Editar aula" : "Nova aula"}</DialogTitle>
+          <DialogTitle>{lesson ? "Editar atividade" : "Nova atividade"}</DialogTitle>
         </DialogHeader>
         <form onSubmit={onSubmit} className="space-y-5">
           {/* Básico */}
@@ -146,7 +146,7 @@ export function LessonFormDialog({ open, onOpenChange, moduleId, lesson, nextPos
 
           {/* Vídeo */}
           <div className="space-y-2 rounded-xl border p-4">
-            <Label className="text-base font-display font-bold">🎬 Vídeo da aula</Label>
+            <Label className="text-base font-display font-bold">🎬 Vídeo da atividade</Label>
             <Tabs value={videoMode} onValueChange={(v) => setVideoMode(v as "link" | "upload")}>
               <TabsList className="grid grid-cols-2">
                 <TabsTrigger value="link"><Link2 className="mr-2 h-4 w-4" /> Link (YouTube / Vimeo)</TabsTrigger>
@@ -231,7 +231,7 @@ export function LessonFormDialog({ open, onOpenChange, moduleId, lesson, nextPos
           <DialogFooter>
             <Button type="button" variant="ghost" disabled={!!busy} onClick={() => onOpenChange(false)}>Cancelar</Button>
             <Button type="submit" disabled={!!busy}>
-              {busy ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {busy}</> : "Salvar aula"}
+              {busy ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {busy}</> : "Salvar atividade"}
             </Button>
           </DialogFooter>
         </form>

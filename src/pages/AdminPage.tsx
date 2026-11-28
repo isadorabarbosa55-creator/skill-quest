@@ -19,7 +19,7 @@ const AdminPage = () => {
     { label: "Alunos", value: s.students, icon: Users, color: "text-primary", to: "/admin/students" },
     { label: "Cursos", value: s.courses, icon: BookOpen, color: "text-accent", to: "/admin/courses" },
     { label: "Entregas pendentes", value: s.pending, icon: Clock, color: "text-xp", to: "/admin/submissions" },
-    { label: "Aulas concluídas", value: s.lessonsCompleted, icon: BarChart3, color: "text-primary", to: "/admin/students" },
+    { label: "Atividades concluídas", value: s.lessonsCompleted, icon: BarChart3, color: "text-primary", to: "/admin/students" },
   ];
 
   return (
@@ -45,7 +45,7 @@ const AdminPage = () => {
         <Link to="/admin/courses" className="group rounded-2xl border-2 border-primary/30 bg-gradient-to-br from-primary/10 to-transparent p-6">
           <p className="text-3xl">📚</p>
           <p className="mt-2 font-display text-lg font-bold">Criar ou editar cursos</p>
-          <p className="text-sm text-muted-foreground">Módulos, aulas, vídeos (YouTube ou upload), PDFs e tarefas</p>
+          <p className="text-sm text-muted-foreground">Módulos, atividades, vídeos (YouTube ou upload), PDFs e tarefas</p>
           <span className="mt-3 inline-flex items-center text-sm font-bold text-primary">Abrir <ArrowRight className="ml-1 h-4 w-4 transition group-hover:translate-x-1" /></span>
         </Link>
         <Link to="/admin/submissions" className="group rounded-2xl border-2 border-xp/30 bg-gradient-to-br from-xp/10 to-transparent p-6">

@@ -137,4 +137,4 @@ export interface SkillDomain {
 
 export const XP_PER_LEVEL = 100;
 export const XP_BY_TYPE: Record<LessonType, number> = { lesson: 10, quiz: 25, exam: 100 };
-export const LESSON_TYPE_LABEL: Record<LessonType, string> = { lesson: "Aula", quiz: "Quiz", exam: "Prova" };
+export const LESSON_TYPE_LABEL: Record<LessonType, string> = { lesson: "Atividade", quiz: "Quiz", exam: "Prova" };

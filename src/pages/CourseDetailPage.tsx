@@ -34,7 +34,7 @@ const CourseDetailPage = () => {
         <div>
           <h1 className="text-3xl font-bold">{course.title}</h1>
           <p className="text-muted-foreground">{course.description}</p>
-          <p className="text-sm text-primary font-bold mt-1">{completedLessons}/{totalLessons} aulas completas</p>
+          <p className="text-sm text-primary font-bold mt-1">{completedLessons}/{totalLessons} atividades completas</p>
         </div>
       </div>
 
@@ -43,7 +43,7 @@ const CourseDetailPage = () => {
       </div>
 
       {totalLessons === 0 ? (
-        <EmptyState icon="🚧" title="Este curso ainda não tem aulas" />
+        <EmptyState icon="🚧" title="Este curso ainda não tem atividades" />
       ) : (
         <LearningPath course={course} />
       )}
