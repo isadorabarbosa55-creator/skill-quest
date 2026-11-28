@@ -1,7 +1,7 @@
 # EduQuest — Briefing do Projeto
 
 > Plataforma de **atividades extras** do Instituto, integrada ao sistema onde as aulas já acontecem.
-> Documento vivo: atualize a cada versão. **Estado atual e próximos passos: [`STATUS.md`](STATUS.md).**
+> Documento vivo: atualize a cada versão. **Estado atual e próximos passos: [`STATUS.md`](STATUS.md)** · Histórico: [`CHANGELOG.md`](CHANGELOG.md) · Regras para agentes: [`AGENTS.md`](../AGENTS.md).
 > Última atualização: 28/11/2026 · Versão atual: **v1 (protótipo piloto)**
 
 ---

@@ -1,7 +1,7 @@
 # EduQuest — Status / Checkpoint (memória viva)
 
-> **Leia este arquivo primeiro ao começar uma nova sessão.** Depois leia [`BRIEFING.md`](BRIEFING.md).
-> Atualize a cada parada: o que foi feito, onde parou, o que fazer em seguida.
+> **Leia este arquivo primeiro ao começar uma nova sessão.** Depois leia [`BRIEFING.md`](BRIEFING.md) e [`CHANGELOG.md`](CHANGELOG.md).
+> Regras para agentes: [`AGENTS.md`](../AGENTS.md). Atualize este arquivo **a cada commit**: o que foi feito, onde parou, o que fazer em seguida.
 
 **Última atualização:** 28/11/2026 · **Versão:** v1 (piloto) + início da automação
 
@@ -13,7 +13,8 @@
 2. ✅ **`dist/` gerada** — compactar o **conteúdo** da pasta e subir em `ead.huminn.com.br` (não esquecer o `.htaccess`, arquivo oculto).
 3. ✅ **Notificação de entrega funcionando (Supabase → n8n → Gmail)** — e-mail de teste entregue; falta confirmar com uma entrega real de aluno.
 4. ✅ **GitHub em dia** — push feito com a conta dona (`isadorabarbosa55-creator`). O Lovable sincroniza pelo GitHub.
-5. ⏭️ **Próxima sessão começa com a entrevista de automação** (`BRIEFING.md`, seção 7).
+5. ✅ **Repositório organizado para qualquer agente**: `AGENTS.md` (leia primeiro), `README.md`, `docs/CHANGELOG.md` com todo o histórico.
+6. ⏭️ **Próxima sessão começa com a entrevista de automação** (`BRIEFING.md`, seção 7).
 
 ---
 
