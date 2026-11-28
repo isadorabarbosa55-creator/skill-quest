@@ -1,73 +1,290 @@
-# Welcome to your Lovable project
+# Skill Quest
 
-## Project info
+Create a modern gamified EAD learning platform for a professional training school.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+The platform will be used in a hybrid model:
 
-## How can I edit this code?
+Students attend classes in person using a computer, but in the future they will also access the platform remotely (EAD).
 
-There are several ways of editing your application.
+The system must be simple, engaging and gamified, inspired by Duolingo and modern learning platforms.
 
-**Use Lovable**
+--------------------------------
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+USER TYPES
 
-Changes made via Lovable will be committed automatically to this repo.
+1) Student
 
-**Use your preferred IDE**
+2) Teacher / Admin
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+--------------------------------
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+STUDENT FEATURES
 
-Follow these steps:
+Student login and profile.
+
+Profile should include RPG-style statistics:
+
+- Level
+
+- XP (experience points)
+
+- Study streak
+
+- Courses completed
+
+- Tasks completed
+
+- Accuracy rate
+
+Students should have a dashboard showing:
+
+- current course progress
+
+- XP progress bar
+
+- daily streak
+
+- achievements
+
+- next lesson
+
+--------------------------------
+
+COURSES STRUCTURE
+
+Courses are organized as:
+
+Course
+
+→ Modules
+
+→ Lessons
+
+→ Activities
+
+Each lesson must contain:
+
+- video lesson
+
+- step-by-step tutorial
+
+- downloadable PDF exercise
+
+- practical task
+
+Students must submit tasks to complete the lesson.
+
+--------------------------------
+
+ACTIVITY SYSTEM
+
+Each activity should include:
+
+Title
+
+Description
+
+Step-by-step tutorial
+
+PDF instructions
+
+Task submission
+
+Students can submit:
+
+- file upload
+
+- text answer
+
+--------------------------------
+
+GAMIFICATION SYSTEM
+
+The platform must include gamification elements:
+
+XP system:
+
+Simple task = 10 XP
+
+Medium task = 25 XP
+
+Exam = 100 XP
+
+Levels based on XP.
+
+Daily study streak.
+
+Achievements system with badges and titles.
+
+Examples:
+
+First Lesson Completed
+
+5-Day Study Streak
+
+Excel Master
+
+Perfect Score
+
+--------------------------------
+
+PROGRESS TRACKING
+
+Students must see:
+
+- lesson completion
+
+- course progress
+
+- skills mastery
+
+Skills can be grouped by domain:
+
+Example domains:
+
+Excel
+
+Computer Basics
+
+Typing
+
+Office Tools
+
+Each domain should show a progress percentage.
+
+--------------------------------
+
+FEEDBACK SYSTEM
+
+Teachers should be able to:
+
+- review tasks
+
+- give feedback
+
+- assign grades
+
+Students should see:
+
+- feedback history
+
+- grades
+
+- task history
+
+--------------------------------
+
+SURVEY POPUPS
+
+Occasional pop-ups asking students about:
+
+- course difficulty
+
+- interest level
+
+- satisfaction
+
+This helps track engagement.
+
+--------------------------------
+
+ADMIN PANEL
+
+Teachers/Admins must be able to:
+
+Create courses
+
+Create modules
+
+Upload video lessons
+
+Create activities
+
+Upload PDFs
+
+View student progress
+
+Review submitted tasks
+
+Give feedback
+
+View student analytics
+
+--------------------------------
+
+DATABASE
+
+Use Supabase as backend database.
+
+Entities should include:
+
+Students
+
+Courses
+
+Modules
+
+Lessons
+
+Activities
+
+Submissions
+
+Achievements
+
+Student Achievements
+
+Progress Tracking
+
+--------------------------------
+
+DESIGN
+
+Design should be modern and gamified.
+
+Inspired by:
+
+Duolingo
+
+Notion
+
+Modern learning dashboards
+
+Include:
+
+Progress bars
+
+Achievement badges
+
+Friendly UI
+
+Clean layout
+
+Gamified visual elements
+
+--------------------------------
+
+GOAL
+
+The goal is to create an engaging learning platform where students complete lessons, submit tasks, earn XP, unlock achievements, and track their professional skill development.
+
+This project was built with [Lovable](https://lovable.dev).
+
+## Build with Lovable
+
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/1aa01c12-5bd5-4826-85bb-251dab3ca3ce).
+
+- **Ship faster**: describe what you want to build and Lovable handles the code.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+
+## Development
+
+Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
+git clone <this-repository-url>
+cd <repository-name>
 npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
-
-**Edit a file directly in GitHub**
-
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
