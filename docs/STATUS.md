@@ -11,7 +11,7 @@
 
 1. ✅ **v1 pronta** para piloto (login por usuário, painel do professor, atividades, entregas, notas, gamificação, tema claro/escuro).
 2. ✅ **`dist/` gerada** — compactar o **conteúdo** da pasta e subir em `ead.huminn.com.br` (não esquecer o `.htaccess`, arquivo oculto).
-3. ✅ **Notificação de entrega ligada (Supabase → n8n)** — falta só o teste real de e-mail (ver "Próximos passos").
+3. ✅ **Notificação de entrega funcionando (Supabase → n8n → Gmail)** — e-mail de teste entregue; falta confirmar com uma entrega real de aluno.
 4. ⛔ **Push para o GitHub bloqueado (erro 403)** — commits estão só no computador local.
 5. ⏭️ **Próxima sessão começa com a entrevista de automação** (`BRIEFING.md`, seção 7).
 
@@ -39,7 +39,8 @@ Aluno envia atividade
 
 ### Teste feito
 - Envio de teste do Supabase com código **errado** → n8n recebeu (execução #20, sucesso) e **parou no IF**, sem enviar e-mail. ✅ Ligação Supabase ↔ n8n confirmada.
-- **Não testado ainda:** envio real do Gmail (não enviamos e-mail sem autorização).
+- Envio de teste com código **correto** (dados fictícios, sem criar entrega) → execução #21: Gmail **enviou** o e-mail para `isadorabarbosa55@gmail.com`. ✅ Fluxo completo funcionando.
+- **Ainda não testado:** disparo a partir de uma entrega real de aluno (o gatilho do banco).
 
 ---
 
@@ -49,7 +50,7 @@ Aluno envia atividade
    - O Git deste PC usa uma credencial antiga da conta `movimenttech`.
    - Windows → Gerenciador de Credenciais → Credenciais do Windows → remover `git:https://github.com` → rodar `git push origin main` e logar como `movimenttech` (já é colaboradora com permissão de escrita? conferir em Settings → Collaborators).
    - Depois do push, o **Lovable** sincroniza sozinho pelo GitHub.
-2. **Testar o e-mail real**: entrar com uma conta de aluno de teste, enviar uma atividade e conferir o e-mail em `isadorabarbosa55@gmail.com` (ou o destinatário escolhido).
+2. **Confirmar com uma entrega real**: criar um aluno de teste, enviar uma atividade e conferir o e-mail em `isadorabarbosa55@gmail.com` (ou trocar o destinatário no nó "E-mail ao professor" do n8n).
 3. **Publicar a `dist/`** em `ead.huminn.com.br` com SSL ativo.
 4. **Supabase → Authentication → URL Configuration**: trocar **Site URL** para `https://ead.huminn.com.br`.
 5. **Limpar dados de teste** (vídeo "Me at the zoo" na atividade "Interface e Navegação", entregas de teste da professora).
