@@ -12,7 +12,7 @@
 1. ✅ **v1 pronta** para piloto (login por usuário, painel do professor, atividades, entregas, notas, gamificação, tema claro/escuro).
 2. ✅ **`dist/` gerada** — compactar o **conteúdo** da pasta e subir em `ead.huminn.com.br` (não esquecer o `.htaccess`, arquivo oculto).
 3. ✅ **Notificação de entrega funcionando (Supabase → n8n → Gmail)** — e-mail de teste entregue; falta confirmar com uma entrega real de aluno.
-4. ⛔ **Push para o GitHub bloqueado (erro 403)** — commits estão só no computador local.
+4. ✅ **GitHub em dia** — push feito com a conta dona (`isadorabarbosa55-creator`). O Lovable sincroniza pelo GitHub.
 5. ⏭️ **Próxima sessão começa com a entrevista de automação** (`BRIEFING.md`, seção 7).
 
 ---
@@ -46,10 +46,7 @@ Aluno envia atividade
 
 ## Próximos passos (em ordem)
 
-1. **Resolver o push do GitHub (403)**
-   - O Git deste PC usa uma credencial antiga da conta `movimenttech`.
-   - Windows → Gerenciador de Credenciais → Credenciais do Windows → remover `git:https://github.com` → rodar `git push origin main` e logar como `movimenttech` (já é colaboradora com permissão de escrita? conferir em Settings → Collaborators).
-   - Depois do push, o **Lovable** sincroniza sozinho pelo GitHub.
+1. **GitHub**: o Git deste PC agora entra como `isadorabarbosa55-creator` (dona). Se der 403 de novo, é porque voltou a usar a credencial da `movimenttech`: remover `git:https://github.com` no Gerenciador de Credenciais do Windows e logar como a dona.
 2. **Confirmar com uma entrega real**: criar um aluno de teste, enviar uma atividade e conferir o e-mail em `isadorabarbosa55@gmail.com` (ou trocar o destinatário no nó "E-mail ao professor" do n8n).
 3. **Publicar a `dist/`** em `ead.huminn.com.br` com SSL ativo.
 4. **Supabase → Authentication → URL Configuration**: trocar **Site URL** para `https://ead.huminn.com.br`.
